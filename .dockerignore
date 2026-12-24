@@ -1,0 +1,7 @@
+data
+backups
+*.zip
+.git
+docs
+tests
+samples

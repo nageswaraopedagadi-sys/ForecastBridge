@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForecastBridge</title>
+<meta name="claude:search" content="A workbench for supplier forecast collaboration. Planners assign up to three suppliers to planned orders, send forecasts, compare commitments with traffic lights, and turn them into purchase requisitions. Suppliers answer in a portal view. Dense steel-grey tables with source list, info records, history, import and export; works with extracts from any ERP; similar to a planned order cockpit or an MRP workbench.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="top"><strong id="brand">ForecastBridge</strong><span class="row"><span id="sync" role="status"></span><span id="who"></span></span></div>
+  <nav id="nav" aria-label="Views"></nav>
+</header>
+<div id="banner"></div>
+<main id="view"><p class="pad">Loading…</p></main>
+<dialog id="drawer" aria-label="Details"></dialog>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

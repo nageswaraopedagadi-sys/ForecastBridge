@@ -1,0 +1,13 @@
+{
+  "name": "forecastbridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Supplier demand and forecast collaboration for any ERP",
+  "engines": { "node": ">=22.16" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "demo": "node --disable-warning=ExperimentalWarning server/index.js --demo",
+    "demo:reset": "node --disable-warning=ExperimentalWarning server/index.js --demo --reset",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/engine.test.js tests/server.test.js"
+  }
+}
