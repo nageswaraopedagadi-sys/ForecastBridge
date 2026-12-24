@@ -1,10 +1,26 @@
 # ForecastBridge
 
-Supplier demand and forecast collaboration for any ERP. Planners send forecasts for planned orders, suppliers commit a quantity, date and price on their own site, and buyers turn commitments into purchase requisitions.
+ForecastBridge is a working web application for supplier demand and forecast collaboration, with any ERP. Planners send forecasts for planned orders, suppliers commit a quantity, date and price on their own site, and buyers turn commitments into purchase requisitions.
 
 ![Overview with the count of covered orders and orders by month](docs/images/1-planner-overview.png)
 
-The data in this picture is simulated. All documents, including the functional and technical specifications, are listed in [docs](docs/README.md).
+*Shown with sample data.*
+
+## What it does
+
+- Shows every open planned order with a traffic light, so shortfalls and late dates stand out
+- Sends forecasts to up to three suppliers for each order, and tells them when the plan changes
+- Gives suppliers a site of their own, where they see only their own forecasts
+- Turns commitments into full or partial requisitions, and never without a commitment
+- Keeps the source list and supplier prices up to date
+- Imports planned orders from any ERP, and exports to Excel or text
+- Has sign-ins with five roles, and a signed interface for other systems
+
+It runs as one Node.js program with a built-in database, and has no packages to install. The [documentation](docs/README.md) holds the functional and technical specifications and all guides.
+
+## Try it in your browser
+
+The website link in the **About** box on the GitHub page opens ForecastBridge with sample data. There is nothing to install. This version has no sign-ins, the supplier's side is a tab, and changes disappear when you reload. For the full application, run it as described below.
 
 ## Run it on your computer
 
@@ -34,7 +50,7 @@ Keep the command window open while you use it. Press Ctrl+C there to stop. Your 
 
 If Windows says that running scripts is disabled, you are in PowerShell. Use Command Prompt, or type `node server/index.js --demo`.
 
-The demo listens on your own computer only. Nobody else can open it, and it sends nothing out.
+Started this way, it uses sample data and listens on your own computer only. Nobody else can open it, and it sends nothing out.
 
 ## A ten minute tour
 
@@ -47,7 +63,7 @@ Use two browser windows, one of them private, so that you can be two people at o
 5. **Admin.** Open Admin at the top right to invite someone, create a key for an ERP, or read the security log.
 6. **Planner.** In Data and settings, import `samples/planned-orders-from-erp.csv`. Its headings are unusual on purpose, so you can match them once and save the match.
 
-## The simulated data
+## The sample data
 
 Twelve suppliers, four projects, three plants and more than sixty planned orders, all made up. Dates are worked out from the day you first start it. Bellwood Drives never answers by itself, because you play that supplier.
 
@@ -60,6 +76,8 @@ Edit `app.json` and start the application again.
 - [Run it on AWS](docs/aws.md)
 - [Connect an ERP](docs/api.md)
 - [Administration guide](docs/administration.md)
+- [Security](docs/security.md)
+- [Testing](docs/testing.md)
 
 | Setting | Meaning |
 | --- | --- |
@@ -73,3 +91,7 @@ Edit `app.json` and start the application again.
 | `PORT`, `HOST` | Defaults to port 3000 on every network interface |
 
 Start with `npm start`. Run exactly one copy for each database. `npm test` runs the checks.
+
+## License
+
+ForecastBridge is available under the [MIT License](LICENSE). It includes ExcelJS, which has [its own MIT license](web/vendor/exceljs.LICENSE).

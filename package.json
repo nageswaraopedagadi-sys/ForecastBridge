@@ -2,6 +2,7 @@
   "name": "forecastbridge",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Supplier demand and forecast collaboration for any ERP",
   "engines": { "node": ">=22.16" },
   "scripts": {
